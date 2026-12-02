@@ -1,0 +1,225 @@
+{
+  "lang": "es",
+  "name": "Fichaje digital para pymes",
+  "slug": "fichaje-digital-pymes",
+  "canonical": "https://www.bxclick.com/fichaje-digital-pymes",
+  "title": "Fichaje digital para pymes | BxClick",
+  "description": "Gestiona los fichajes de tu equipo con una aplicación sencilla, sin contratar una plataforma completa de recursos humanos.",
+  "social_image": {
+    "src": "https://www.bxclick.com/shots/fichar-dark.webp",
+    "alt": "Pantalla Fichar de BxClick con reloj, modalidad de trabajo y botón de salida"
+  },
+  "brand": {
+    "name": "BxClick",
+    "home": "#inicio",
+    "light": "bxclick-logo-full-light.svg",
+    "dark": "bxclick-logo-full-dark.svg"
+  },
+  "header": {
+    "login": {
+      "label": "Acceder",
+      "href": "https://app.bxclick.com"
+    },
+    "cta": {
+      "label": "Empieza gratis",
+      "href": "https://app.bxclick.com/register",
+      "registration": true
+    },
+    "links": [
+      "fichaje",
+      "como-empezar",
+      "precios",
+      "preguntas-frecuentes"
+    ]
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "id": "inicio",
+      "title": "Deja atrás el papel y Excel para controlar la jornada",
+      "label": "Fichaje digital para pymes",
+      "accent": "papel y Excel",
+      "text": "Gestiona los fichajes de tu equipo con una aplicación sencilla, sin contratar una plataforma completa de recursos humanos.",
+      "cta": {
+        "label": "Empieza gratis",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      },
+      "note": "Gratis hasta 2 usuarios. Sin tarjeta.",
+      "images": [
+        {
+          "src": "fichar-dark.webp",
+          "alt": "Pantalla Fichar de BxClick con reloj, modalidad de trabajo y botón de salida",
+          "width": 780,
+          "height": 1860,
+          "label": "Fichaje digital"
+        }
+      ],
+      "spreadsheet": {
+        "caption": "Hoja de ejemplo",
+        "columns": [
+          "Día",
+          "Entrada",
+          "Salida"
+        ],
+        "rows": [
+          [
+            "Lun.",
+            "09:00",
+            "17:00"
+          ],
+          [
+            "Mar.",
+            "09:00",
+            "17:00"
+          ],
+          [
+            "Mié.",
+            "09:00",
+            "17:00"
+          ],
+          [
+            "Jue.",
+            "09:00",
+            "17:00"
+          ],
+          [
+            "Vie.",
+            "09:00",
+            "17:00"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "features",
+      "id": "dia-a-dia",
+      "title": "¿Te resulta familiar?",
+      "items": [
+        {
+          "title": "Horas en Excel",
+          "text": "Cada fin de mes recopilas las hojas y compruebas que todo cuadre.",
+          "icon": "report"
+        },
+        {
+          "title": "Fichajes olvidados",
+          "text": "Revisas mensajes y corriges documentos a mano.",
+          "icon": "clock"
+        },
+        {
+          "title": "Informes repartidos",
+          "text": "Buscas registros en varios archivos cuando necesitas un informe.",
+          "icon": "dashboard"
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "id": "fichaje",
+      "title": "Tu equipo ficha y tú ves la jornada",
+      "label": "Fichaje y panel",
+      "layout": "split",
+      "items": [
+        {
+          "title": "Para tu equipo",
+          "text": "Fichaje desde el móvil o el ordenador y consulta de sus horas.",
+          "icon": "clock"
+        },
+        {
+          "title": "Para ti",
+          "text": "Revisa fichajes e incidencias y descarga informes en PDF y Excel.",
+          "icon": "dashboard"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "id": "como-empezar",
+      "title": "Empieza en tres pasos",
+      "label": "Cómo empezar",
+      "text": "Crea tu cuenta, invita a tu equipo y empezad a fichar.",
+      "cta": {
+        "label": "Empieza gratis",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      }
+    },
+    {
+      "type": "pricing",
+      "id": "precios",
+      "title": "Paga según el tamaño de tu equipo",
+      "label": "Precios",
+      "items": [
+        {
+          "title": "Starter",
+          "text": "Gratis hasta 2 usuarios"
+        },
+        {
+          "title": "Pro",
+          "price": "1,50 €",
+          "period": "por usuario al mes + IVA",
+          "featured": true,
+          "examples": [
+            [
+              "5 usuarios",
+              "7,50 €/mes"
+            ],
+            [
+              "10 usuarios",
+              "15 €/mes"
+            ]
+          ]
+        }
+      ],
+      "note": "Prueba Pro durante 14 días sin tarjeta.",
+      "cta": {
+        "label": "Empieza gratis",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      }
+    },
+    {
+      "type": "faq",
+      "id": "preguntas-frecuentes",
+      "title": "Preguntas frecuentes",
+      "label": "Preguntas",
+      "items": [
+        {
+          "title": "¿Es gratis para mi empresa?",
+          "text": "Starter es gratuito hasta 2 usuarios."
+        },
+        {
+          "title": "¿Mi equipo puede fichar desde el móvil?",
+          "text": "Sí, también puede hacerlo desde el ordenador."
+        },
+        {
+          "title": "¿Qué pasa si crece mi empresa?",
+          "text": "Puedes contratar Pro y ampliar las licencias desde la aplicación."
+        }
+      ]
+    },
+    {
+      "type": "conversion",
+      "id": "empieza",
+      "title": "Menos hojas de cálculo",
+      "text": "Empieza a gestionar los fichajes de tu equipo con BxClick.",
+      "cta": {
+        "label": "Empieza gratis",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      }
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "label": "Política de privacidad",
+        "href": "https://www.bxclick.com/privacidad/"
+      },
+      {
+        "label": "Aviso legal",
+        "href": "https://www.bxclick.com/aviso-legal/"
+      }
+    ]
+  }
+}

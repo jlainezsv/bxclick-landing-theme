@@ -1,0 +1,74 @@
+{
+  "lang": "es",
+  "slug": "control-horario-empresas",
+  "canonical": "https://www.bxclick.com/control-horario-empresas",
+  "title": "Software de control horario para empresas | BxClick",
+  "description": "Gestiona los fichajes, las horas trabajadas y las incidencias de tu equipo desde un único lugar.",
+  "brand": {"name": "BxClick", "home": "#inicio", "light": "bxclick-logo-full-light.svg", "dark": "bxclick-logo-full-dark.svg"},
+  "header": {
+    "login": {"label": "Acceder", "href": "https://app.bxclick.com"},
+    "cta": {"label": "Empieza gratis", "href": "https://app.bxclick.com/register", "registration": true},
+    "links": ["funcionalidades", "como-funciona", "precios", "preguntas-frecuentes"]
+  },
+  "sections": [
+    {
+      "type": "hero", "id": "inicio", "label": "Control horario",
+      "title": "Software de control horario para empresas", "accent": "control horario",
+      "text": "Gestiona los fichajes, las horas trabajadas y las incidencias de tu equipo desde un único lugar.",
+      "cta": {"label": "Empieza gratis", "href": "https://app.bxclick.com/register", "registration": true},
+      "note": "Gratis hasta 2 usuarios. Prueba Pro durante 14 días sin tarjeta.",
+      "images": [
+        {"src": "panel-dark.webp", "alt": "Panel de administración de BxClick con resumen de licencias, marcas y solicitudes pendientes", "width": 780, "height": 1688, "label": "Panel de administración"},
+        {"src": "fichar-dark.webp", "alt": "Pantalla Fichar de BxClick con reloj, modalidad de trabajo y botón de salida", "width": 780, "height": 1860, "label": "Fichaje digital"}
+      ]
+    },
+    {
+      "type": "features", "id": "funcionalidades", "label": "Funcionalidades",
+      "title": "Todo lo que necesitas para gestionar la jornada",
+      "items": [
+        {"icon": "clock", "title": "Fichaje digital", "text": "Registra entradas, pausas y salidas desde el móvil o el ordenador."},
+        {"icon": "dashboard", "title": "Panel de administración", "text": "Consulta fichajes, jornadas incompletas y solicitudes pendientes."},
+        {"icon": "report", "title": "Informes", "text": "Descarga los registros de jornada en PDF y Excel."},
+        {"icon": "calendar", "title": "Turnos, ausencias y correcciones", "text": "Organiza horarios, gestiona solicitudes y revisa cambios conservando el registro original."}
+      ]
+    },
+    {
+      "type": "steps", "id": "como-funciona", "label": "Cómo funciona",
+      "title": "Empieza a fichar en tres pasos",
+      "items": [
+        {"title": "Crea tu empresa", "text": "Regístrate con los datos de tu negocio."},
+        {"title": "Invita a tu equipo", "text": "Envía un enlace de acceso a cada persona."},
+        {"title": "Empieza a fichar", "text": "Tu equipo registra su jornada y tú la consultas desde el panel."}
+      ],
+      "cta": {"label": "Empieza gratis", "href": "https://app.bxclick.com/register", "registration": true}
+    },
+    {
+      "type": "pricing", "id": "precios", "label": "Precios",
+      "title": "Un precio que se adapta a tu empresa",
+      "items": [
+        {"title": "Starter", "price": "0 €", "text": "Gratis hasta 2 usuarios.", "cta": {"label": "Empieza gratis", "href": "https://app.bxclick.com/register", "registration": true}, "variant": "outline"},
+        {"title": "Pro", "price": "1,50 €", "period": "por usuario al mes + IVA", "text": "Usuarios ilimitados y cuatro años de historial en línea.", "cta": {"label": "Prueba Pro gratis durante 14 días", "href": "https://app.bxclick.com/register", "registration": true}, "featured": true}
+      ]
+    },
+    {
+      "type": "faq", "id": "preguntas-frecuentes", "label": "Preguntas frecuentes",
+      "title": "Preguntas frecuentes",
+      "items": [
+        {"title": "¿Tengo que instalar algo?", "text": "Puedes fichar desde el móvil o el navegador."},
+        {"title": "¿Qué pasa cuando acaba la prueba?", "text": "Con hasta 2 usuarios puedes seguir con Starter. Con más, puedes contratar Pro o reducir el equipo."},
+        {"title": "¿Puedo descargar los registros?", "text": "Sí, en PDF y Excel."}
+      ]
+    },
+    {
+      "type": "conversion", "id": "empieza", "title": "Empieza a controlar la jornada de tu equipo",
+      "text": "Crea tu cuenta e invita a tus empleados.",
+      "cta": {"label": "Empieza gratis", "href": "https://app.bxclick.com/register", "registration": true}
+    }
+  ],
+  "footer": {
+    "links": [
+      {"label": "Política de privacidad", "href": "https://www.bxclick.com/privacidad/"},
+      {"label": "Aviso legal", "href": "https://www.bxclick.com/aviso-legal/"}
+    ]
+  }
+}

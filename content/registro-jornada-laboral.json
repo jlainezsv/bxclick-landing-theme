@@ -1,0 +1,185 @@
+{
+  "lang": "es",
+  "name": "Registro de jornada laboral",
+  "slug": "registro-jornada-laboral",
+  "canonical": "https://www.bxclick.com/registro-jornada-laboral",
+  "title": "Registro de jornada laboral | BxClick",
+  "description": "Digitaliza el registro de jornada, organiza el historial de fichajes y prepara los informes de tu equipo.",
+  "social_image": {
+    "src": "https://www.bxclick.com/shots/informe-dark.webp",
+    "alt": "Pantalla de BxClick para generar un informe de jornada"
+  },
+  "brand": {
+    "name": "BxClick",
+    "home": "#inicio",
+    "light": "bxclick-logo-full-light.svg",
+    "dark": "bxclick-logo-full-dark.svg"
+  },
+  "header": {
+    "login": {
+      "label": "Acceder",
+      "href": "https://app.bxclick.com"
+    },
+    "cta": {
+      "label": "Prueba Pro gratis durante 14 días",
+      "href": "https://app.bxclick.com/register",
+      "registration": true
+    },
+    "links": [
+      "normativa",
+      "registros",
+      "precios",
+      "preguntas-frecuentes"
+    ]
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "id": "inicio",
+      "title": "¿Está tu empresa preparada para una inspección de trabajo?",
+      "label": "Registro de jornada laboral",
+      "accent": "inspección de trabajo",
+      "text": "Digitaliza el registro de jornada, organiza el historial de fichajes y prepara los informes de tu equipo.",
+      "cta": {
+        "label": "Prueba Pro gratis durante 14 días",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      },
+      "note": "Sin tarjeta. Usuarios ilimitados durante la prueba.",
+      "images": [
+        {
+          "src": "informe-dark.webp",
+          "alt": "Pantalla de BxClick para generar un informe de jornada",
+          "label": "Informe de jornada",
+          "width": 780,
+          "height": 1688
+        }
+      ]
+    },
+    {
+      "type": "features",
+      "id": "normativa",
+      "title": "Qué exige la normativa española",
+      "label": "Normativa",
+      "items": [
+        {
+          "title": "Registro diario",
+          "text": "Anota la hora de inicio y fin de la jornada de cada persona.",
+          "icon": "clock"
+        },
+        {
+          "title": "Conservación",
+          "text": "Guarda los registros durante cuatro años.",
+          "icon": "calendar"
+        },
+        {
+          "title": "Acceso",
+          "text": "Ponlos a disposición de los trabajadores, sus representantes legales y la Inspección de Trabajo.",
+          "icon": "report"
+        }
+      ],
+      "source": {
+        "label": "Artículo 34.9 del Estatuto de los Trabajadores.",
+        "href": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34"
+      }
+    },
+    {
+      "type": "features",
+      "id": "registros",
+      "title": "Ten los registros a mano",
+      "label": "Cómo ayuda BxClick",
+      "layout": "split",
+      "items": [
+        {
+          "title": "Informes",
+          "text": "Exporta los registros en PDF y Excel.",
+          "icon": "report"
+        },
+        {
+          "title": "Correcciones",
+          "text": "Conserva la marca original y consulta quién aprobó el cambio.",
+          "icon": "check"
+        },
+        {
+          "title": "Historial",
+          "text": "Con Pro puedes consultar cuatro años de registros en línea.",
+          "icon": "clock"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "id": "papel-excel",
+      "title": "¿Sigues usando papel o Excel?",
+      "text": "Con BxClick puedes fichar desde el móvil, revisar correcciones y descargar informes desde un solo lugar.",
+      "cta": {
+        "label": "Prueba Pro gratis durante 14 días",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      }
+    },
+    {
+      "type": "pricing",
+      "id": "precios",
+      "title": "BxClick Pro para tu empresa",
+      "label": "Precios",
+      "items": [
+        {
+          "price": "1,50 €",
+          "period": "por usuario al mes + IVA",
+          "text": "Usuarios ilimitados, informes en PDF y Excel y cuatro años de historial en línea.",
+          "note": "Sin tarjeta.",
+          "cta": {
+            "label": "Prueba Pro gratis durante 14 días",
+            "href": "https://app.bxclick.com/register",
+            "registration": true
+          },
+          "featured": true
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "id": "preguntas-frecuentes",
+      "title": "Preguntas frecuentes",
+      "label": "Preguntas",
+      "items": [
+        {
+          "title": "¿Tengo que conservar los registros?",
+          "text": "Sí, durante cuatro años."
+        },
+        {
+          "title": "¿Qué pasa si alguien se olvida de fichar?",
+          "text": "Puede solicitar una corrección para que la revise un administrador."
+        },
+        {
+          "title": "¿Qué puedo mostrar en una inspección?",
+          "text": "Puedes exportar los registros del periodo solicitado en PDF y Excel."
+        }
+      ]
+    },
+    {
+      "type": "conversion",
+      "id": "empieza",
+      "title": "Ten los registros preparados",
+      "text": "Consulta los fichajes de tu equipo cuando los necesites.",
+      "cta": {
+        "label": "Prueba Pro gratis durante 14 días",
+        "href": "https://app.bxclick.com/register",
+        "registration": true
+      }
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "label": "Política de privacidad",
+        "href": "https://www.bxclick.com/privacidad/"
+      },
+      {
+        "label": "Aviso legal",
+        "href": "https://www.bxclick.com/aviso-legal/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111725">
+  <title>Documentación del tema | BxClick</title>
+  <meta name="description" content="Guía interna del tema de landings BxClick.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/brand/bxclick-icon-full.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/documentation.css">
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/theme.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip" href="#documentacion">Saltar a la documentación</a>
+  <header class="docs-top">
+    <div class="container docs-top__row">
+      <a class="logo" href="../"><img src="../assets/brand/bxclick-logo-full-dark.svg" width="1044" height="250" alt="BxClick"></a>
+      <a class="text-link" href="../control-horario-empresas/">Ver landing</a>
+    </div>
+  </header>
+  <main id="documentacion">
+    <div class="docs-hero">
+      <div class="container">
+        <p class="docs-kicker">Guía de desarrollo</p>
+        <h1>Tema de landings BxClick</h1>
+        <p>Design tokens, componentes reutilizables y migración a bxSites.</p>
+        <div class="docs-actions"><a class="btn btn--primary" href="bxclick-frontend.zip" download>Descargar código fuente</a>
+          <a class="btn btn--outline" href="guia-bxclick.md" download>Descargar guía Markdown</a></div>
+      </div>
+    </div>
+    <div class="container docs-layout">
+      <nav class="docs-index" aria-label="Índice de la guía"><a href="#resumen">Resumen</a><a href="#tokens">Design tokens</a><a href="#componentes">Componentes</a><a href="#composicion">Composición</a><a href="#bxs">Integración bxSites</a><a href="#recursos">Recursos</a></nav>
+      <div class="docs-main">
+        <section id="resumen"><h2>Resumen del tema</h2>
+          <p>Base común para landings B2B de BxClick. Usa HTML5 semántico, CSS estándar, JavaScript nativo y GSAP con ScrollTrigger 3.13.0. La retícula usa CSS Grid por sección y Flexbox para navegación, acciones y ajustes en línea. Los archivos en <code>dist/</code> funcionan en cualquier servidor estático. Python 3.10+ se usa solo si se quiere regenerar el HTML.</p>
+          <ul class="docs-list"><li>El Word define marca, ancho, destinos, atribución y comprobaciones. Las diapositivas 2–10 del PowerPoint fijan la composición y los textos de las tres landings.</li><li>El sitio comercial inspeccionado usa CSS propio servido en /_next/static/. La hoja principal no contiene firmas de Bootstrap ni de Tailwind. La maqueta aplica Poppins a toda la interfaz según el encargo. El sitio oficial usa Poppins en titulares e Inter en cuerpo.</li><li>La dirección conserva el grafito, el cian y el verde de BxClick, su CTA degradado y sus capturas reales. La paleta oscura se aplica a toda la landing y a la documentación, con acentos menta para la jerarquía y superficies diferenciadas para el proceso, los precios y las preguntas.</li><li>Cada landing tiene su propia URL canónica de producción y navegación por secciones. La portada y /control-horario-empresas/ muestran la misma maqueta. La guía vive en /documentation/ y lleva noindex.</li><li>La landing no incluye un formulario, porque el flujo aprobado enlaza al registro de BxClick. La maqueta no instala cookies ni tecnologías de medición, por lo que no necesita el enlace Configurar cookies.</li></ul>
+        </section>
+        <section id="tokens"><h2>Design tokens</h2>
+          <p>Los valores se generan desde el bloque <code>:root</code> de <code>theme.css</code>.</p>
+          <ul class="swatches"><li><span class="swatch" style="background:var(--cyan)"></span><code>--cyan</code><small>#00dbff</small></li><li><span class="swatch" style="background:var(--green)"></span><code>--green</code><small>#00ff78</small></li><li><span class="swatch" style="background:var(--brand-slate)"></span><code>--brand-slate</code><small>#303446</small></li><li><span class="swatch" style="background:var(--yellow)"></span><code>--yellow</code><small>#fff500</small></li><li><span class="swatch" style="background:var(--ink)"></span><code>--ink</code><small>#e4eaf4</small></li><li><span class="swatch" style="background:var(--heading)"></span><code>--heading</code><small>#f9fbff</small></li><li><span class="swatch" style="background:var(--muted)"></span><code>--muted</code><small>#b4c0d3</small></li><li><span class="swatch" style="background:var(--night)"></span><code>--night</code><small>#111725</small></li><li><span class="swatch" style="background:var(--night-raised)"></span><code>--night-raised</code><small>#1a2030</small></li><li><span class="swatch" style="background:var(--on-night)"></span><code>--on-night</code><small>#f9fbff</small></li><li><span class="swatch" style="background:var(--muted-night)"></span><code>--muted-night</code><small>#c4ccda</small></li><li><span class="swatch" style="background:var(--background)"></span><code>--background</code><small>#151b29</small></li><li><span class="swatch" style="background:var(--surface)"></span><code>--surface</code><small>#1b2232</small></li><li><span class="swatch" style="background:var(--raised)"></span><code>--raised</code><small>#20293b</small></li><li><span class="swatch" style="background:var(--header)"></span><code>--header</code><small>#111725</small></li><li><span class="swatch" style="background:var(--accent-surface)"></span><code>--accent-surface</code><small>#173735</small></li><li><span class="swatch" style="background:var(--accent-border)"></span><code>--accent-border</code><small>#569988</small></li><li><span class="swatch" style="background:var(--line)"></span><code>--line</code><small>#354155</small></li><li><span class="swatch" style="background:var(--line-strong)"></span><code>--line-strong</code><small>#738298</small></li><li><span class="swatch" style="background:var(--accent)"></span><code>--accent</code><small>#86efd6</small></li><li><span class="swatch" style="background:var(--focus)"></span><code>--focus</code><small>#46e3ff</small></li><li><span class="swatch" style="background:var(--error)"></span><code>--error</code><small>#ffa5a5</small></li><li><span class="swatch" style="background:var(--on-primary)"></span><code>--on-primary</code><small>#111725</small></li><li><span class="swatch" style="background:var(--gradient)"></span><code>--gradient</code><small>linear-gradient(105deg,var(--cyan),var(--green))</small></li></ul>
+          <div class="docs-type"><b>Control horario</b><p>Poppins · Áéíóú · 1,50 €</p></div>
+          <details class="docs-token-set"><summary>Tipografía</summary><dl><div><dt><code>--font</code></dt><dd>Poppins,system-ui,sans-serif</dd></div><div><dt><code>--small</code></dt><dd>.875rem</dd></div><div><dt><code>--body</code></dt><dd>1rem</dd></div><div><dt><code>--lead</code></dt><dd>1.125rem</dd></div><div><dt><code>--h3</code></dt><dd>1.125rem</dd></div><div><dt><code>--h2</code></dt><dd>clamp(1.875rem,1.38rem + 1.65vw,2.8rem)</dd></div><div><dt><code>--h1</code></dt><dd>clamp(2.25rem,1.5rem + 3.8vw,4.25rem)</dd></div><div><dt><code>--regular</code></dt><dd>400</dd></div><div><dt><code>--medium</code></dt><dd>500</dd></div><div><dt><code>--semibold</code></dt><dd>600</dd></div><div><dt><code>--bold</code></dt><dd>700</dd></div><div><dt><code>--line-body</code></dt><dd>1.68</dd></div><div><dt><code>--line-heading</code></dt><dd>1.14</dd></div></dl></details><details class="docs-token-set"><summary>Espaciado y contenedores</summary><dl><div><dt><code>--space-1</code></dt><dd>.25rem</dd></div><div><dt><code>--space-2</code></dt><dd>.5rem</dd></div><div><dt><code>--space-3</code></dt><dd>.75rem</dd></div><div><dt><code>--space-4</code></dt><dd>1rem</dd></div><div><dt><code>--space-5</code></dt><dd>1.5rem</dd></div><div><dt><code>--space-6</code></dt><dd>2rem</dd></div><div><dt><code>--space-7</code></dt><dd>3rem</dd></div><div><dt><code>--space-8</code></dt><dd>4rem</dd></div><div><dt><code>--space-9</code></dt><dd>6rem</dd></div><div><dt><code>--gutter</code></dt><dd>clamp(1rem,4vw,2.5rem)</dd></div><div><dt><code>--section-space</code></dt><dd>clamp(3.5rem,7vw,6.25rem)</dd></div><div><dt><code>--container</code></dt><dd>75rem</dd></div><div><dt><code>--reading</code></dt><dd>43rem</dd></div><div><dt><code>--header-height</code></dt><dd>4.5rem</dd></div></dl></details><details class="docs-token-set"><summary>Bordes, iconos y sombras</summary><dl><div><dt><code>--border</code></dt><dd>1px solid var(--line)</dd></div><div><dt><code>--radius-sm</code></dt><dd>.5rem</dd></div><div><dt><code>--radius</code></dt><dd>.875rem</dd></div><div><dt><code>--radius-lg</code></dt><dd>1.375rem</dd></div><div><dt><code>--radius-pill</code></dt><dd>999px</dd></div><div><dt><code>--shadow</code></dt><dd>0 16px 48px -24px #070c17cc</dd></div><div><dt><code>--shadow-device</code></dt><dd>0 22px 42px #070c17bb</dd></div><div><dt><code>--icon</code></dt><dd>1.5rem</dd></div><div><dt><code>--icon-tile</code></dt><dd>3rem</dd></div></dl></details><details class="docs-token-set"><summary>Movimiento</summary><dl><div><dt><code>--motion-ui</code></dt><dd>180ms</dd></div><div><dt><code>--motion-hero</code></dt><dd>.64s</dd></div><div><dt><code>--motion-reveal</code></dt><dd>.6s</dd></div><div><dt><code>--motion-stagger</code></dt><dd>.085s</dd></div><div><dt><code>--ease-ui</code></dt><dd>cubic-bezier(.2,.7,.2,1)</dd></div><div><dt><code>--ease-reveal</code></dt><dd>power2.out</dd></div></dl></details><details class="docs-token-set"><summary>Breakpoints</summary><dl><div><dt>34rem / 544 px</dt><dd>Funcionalidades en dos columnas</dd></div><div><dt>40rem / 640 px</dt><dd>Precios en dos columnas</dd></div><div><dt>48rem / 768 px</dt><dd>Hero y FAQ divididos, proceso en línea, Acceder fuera del menú</dd></div><div><dt>64rem / 1024 px</dt><dd>Navegación completa y cuatro columnas de funcionalidades</dd></div><div><dt>70rem / 1120 px</dt><dd>Ajuste de proporciones en el hero</dd></div></dl></details>
+        </section>
+        <section id="componentes"><h2>Biblioteca de componentes</h2>
+          <p>Los ejemplos comparten los mismos renderizadores, estilos e interacciones que la landing.</p>
+          <nav class="docs-component-index" aria-label="Componentes"><a href="#cabecera">Cabecera y menú móvil</a><a href="#acciones">Botones, enlaces e iconos</a><a href="#hero">Hero</a><a href="#producto">Capturas de producto</a><a href="#funciones">Cuadrícula de funcionalidades</a><a href="#pasos">Proceso por pasos</a><a href="#bloque-cta">Llamada a la acción intermedia</a><a href="#planes">Planes y precios</a><a href="#acordeon">Preguntas frecuentes</a><a href="#cierre">Llamada final</a><a href="#pie">Pie legal</a></nav>
+          <article class="docs-component" id="cabecera">
+          <h3>Cabecera y menú móvil</h3><p>Presenta la marca, la navegación y las acciones de acceso y alta.</p>
+          <div class="docs-sample" data-motion-group><div class="docs-header-demo"><header class="header">
+  <div class="container header__row">
+    <a class="logo" href="#hero"><img src="../assets/brand/bxclick-logo-full-dark.svg" alt="BxClick" width="1044" height="250"></a>
+    <nav class="header__nav" aria-label="Navegación principal"><a class="" href="#demo-funcionalidades">Funcionalidades</a><a class="" href="#demo-como-funciona">Cómo funciona</a><a class="" href="#demo-precios">Precios</a><a class="" href="#demo-preguntas-frecuentes">Preguntas frecuentes</a></nav>
+    <div class="header__actions">
+      <a class="header__login" href="https://app.bxclick.com">Acceder</a>
+      <a class="btn btn--primary btn--compact" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a>
+      <details class="menu" data-mobile-menu>
+        <summary aria-label="Menú de navegación"><span class="icon menu__bars" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="icon menu__close" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span></summary>
+        <nav aria-label="Navegación móvil"><a class="" href="#demo-funcionalidades">Funcionalidades</a><a class="" href="#demo-como-funciona">Cómo funciona</a><a class="" href="#demo-precios">Precios</a><a class="" href="#demo-preguntas-frecuentes">Preguntas frecuentes</a><a class="menu__login" href="https://app.bxclick.com">Acceder</a></nav>
+      </details>
+    </div>
+  </div>
+</header><div class="docs-menu-demo"><header class="header">
+  <div class="container header__row">
+    <a class="logo" href="#hero"><img src="../assets/brand/bxclick-logo-full-dark.svg" alt="BxClick" width="1044" height="250"></a>
+    <nav class="header__nav" aria-label="Navegación principal"><a class="" href="#demo-funcionalidades">Funcionalidades</a><a class="" href="#demo-como-funciona">Cómo funciona</a><a class="" href="#demo-precios">Precios</a><a class="" href="#demo-preguntas-frecuentes">Preguntas frecuentes</a></nav>
+    <div class="header__actions">
+      <a class="header__login" href="https://app.bxclick.com">Acceder</a>
+      <a class="btn btn--primary btn--compact" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a>
+      <details class="menu" data-mobile-menu>
+        <summary aria-label="Menú de navegación"><span class="icon menu__bars" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="icon menu__close" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span></summary>
+        <nav aria-label="Navegación móvil"><a class="" href="#demo-funcionalidades">Funcionalidades</a><a class="" href="#demo-como-funciona">Cómo funciona</a><a class="" href="#demo-precios">Precios</a><a class="" href="#demo-preguntas-frecuentes">Preguntas frecuentes</a><a class="menu__login" href="https://app.bxclick.com">Acceder</a></nav>
+      </details>
+    </div>
+  </div>
+</header></div></div></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Logo, navegación de anclas, enlace Acceder, CTA compacto y menú nativo sobre superficie oscura.</dd><dt>Configuración</dt><dd>brand y header.login/cta obligatorios. header.links opcional, en el orden deseado.</dd><dt>Responsive</dt><dd>Menú debajo de 64rem. Acceder se mueve al menú por debajo de 48rem.</dd><dt>Estados</dt><dd>details alterna abierto y cerrado. Escape devuelve el foco a summary. Clic fuera o en un enlace cierra el menú.</dd><dt>Movimiento y JavaScript</dt><dd>Sin animación de apertura. HTML nativo con mejora opcional en theme.js.</dd></dl><pre><code>&lt;header class=&quot;header&quot;&gt;&lt;nav aria-label=&quot;Navegación principal&quot;&gt;…&lt;/nav&gt;
+&lt;details class=&quot;menu&quot; data-mobile-menu&gt;&lt;summary&gt;…&lt;/summary&gt;&lt;nav&gt;…&lt;/nav&gt;&lt;/details&gt;&lt;/header&gt;</code></pre></details>
+        </article><article class="docs-component" id="acciones">
+          <h3>Botones, enlaces e iconos</h3><p>Dirigen a un fragmento o destino real y acompañan funciones con símbolos.</p>
+          <div class="docs-sample" data-motion-group><div class="docs-actions"><a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a><a class="btn btn--outline" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a><a class="btn btn--primary btn--compact" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a><a class="text-link" href="#tokens">Design tokens</a><span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12 13h5m-5 3h3"/></svg></span><span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4m-9 4h6m-6 4h6"/></svg></span><span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/></svg></span></div></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Enlace con texto visible. Los iconos decorativos tienen aria-hidden y usan trazos SVG.</dd><dt>Configuración</dt><dd>href y label obligatorios. Variantes primary, outline y compact. registration opcional para atribución.</dd><dt>Responsive</dt><dd>Texto puede partir en varias líneas. Compact se reserva para la cabecera.</dd><dt>Estados</dt><dd>Hover, foco visible y pulsación. No se usan estados disabled para enlaces.</dd><dt>Movimiento y JavaScript</dt><dd>Transición CSS. JavaScript opcional para añadir parámetros permitidos a los enlaces de alta.</dd></dl><pre><code>&lt;a class=&quot;btn btn--primary&quot; href=&quot;https://app.bxclick.com/register&quot; data-registration&gt;Empieza gratis&lt;/a&gt;
+&lt;a class=&quot;text-link&quot; href=&quot;#tokens&quot;&gt;Design tokens&lt;/a&gt;</code></pre></details>
+        </article><article class="docs-component" id="hero">
+          <h3>Hero</h3><p>Presenta el H1, la propuesta y la acción principal.</p>
+          <div class="docs-sample" data-motion-group><section class="hero" id="demo-inicio" aria-labelledby="demo-inicio-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__eyebrow" data-motion="hero">Control horario</p>
+      <h4 class="hero__title" id="demo-inicio-title" data-motion="hero">Software de <span class="hero__accent">control horario</span> para empresas</h4>
+      <p class="hero__lead" data-motion="hero">Gestiona los fichajes, las horas trabajadas y las incidencias de tu equipo desde un único lugar.</p>
+      <div class="hero__actions" data-motion="hero"><a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a><p class="hero__note"><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>Gratis hasta 2 usuarios. Prueba Pro durante 14 días sin tarjeta.</p></div>
+    </div>
+    <div class="product" data-motion="hero">
+    <div class="product__grid" aria-hidden="true"></div>
+    <div class="product__ring" aria-hidden="true"></div>
+    <div class="product__devices"><figure class="device">
+      <img class="device__image" src="../assets/shots/panel-dark.webp" alt="Panel de administración de BxClick con resumen de licencias, marcas y solicitudes pendientes"
+           width="780" height="1688" loading="lazy" decoding="async">
+      <figcaption class="device__label">Panel de administración</figcaption>
+    </figure><figure class="device">
+      <img class="device__image" src="../assets/shots/fichar-dark.webp" alt="Pantalla Fichar de BxClick con reloj, modalidad de trabajo y botón de salida"
+           width="780" height="1860" loading="lazy" decoding="async">
+      <figcaption class="device__label">Fichaje digital</figcaption>
+    </figure></div>
+  </div>
+  </div>
+</section></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Contenedor de dos columnas, texto, botón, nota y bloque visual.</dd><dt>Configuración</dt><dd>id, title, text y cta requeridos. label, accent, note, images y spreadsheet opcionales.</dd><dt>Responsive</dt><dd>A partir de 48rem muestra dos columnas. En móvil se apila con el texto primero.</dd><dt>Estados</dt><dd>El CTA conserva el foco visible sobre fondo oscuro.</dd><dt>Movimiento y JavaScript</dt><dd>Entrada escalonada con data-motion=hero. HTML y destino disponibles sin JavaScript.</dd></dl><pre><code>&lt;section class=&quot;hero&quot; aria-labelledby=&quot;inicio-title&quot;&gt;
+  &lt;div class=&quot;container hero__grid&quot;&gt;&lt;div class=&quot;hero__copy&quot;&gt;
+    &lt;h1 id=&quot;inicio-title&quot; class=&quot;hero__title&quot; data-motion=&quot;hero&quot;&gt;…&lt;/h1&gt;
+  &lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre></details>
+        </article><article class="docs-component" id="producto">
+          <h3>Capturas de producto</h3><p>Expone pantallas reales con sus proporciones originales.</p>
+          <div class="docs-sample" data-motion-group><div class="docs-product"><div class="product" data-motion="hero">
+    <div class="product__grid" aria-hidden="true"></div>
+    <div class="product__ring" aria-hidden="true"></div>
+    <div class="product__devices"><figure class="device">
+      <img class="device__image" src="../assets/shots/informe-dark.webp" alt="Captura del informe de jornada en BxClick"
+           width="780" height="1688" loading="lazy" decoding="async">
+      <figcaption class="device__label">Informe de jornada</figcaption>
+    </figure><figure class="device">
+      <img class="device__image" src="../assets/shots/correcciones-dark.webp" alt="Cola de correcciones pendientes en BxClick"
+           width="780" height="1688" loading="lazy" decoding="async">
+      <figcaption class="device__label">Correcciones</figcaption>
+    </figure></div>
+  </div><div class="product" data-motion="hero">
+    <div class="product__grid" aria-hidden="true"></div>
+    <div class="product__ring" aria-hidden="true"></div>
+    <div class="product__devices"><figure class="device device--single">
+      <img class="device__image" src="../assets/shots/informe-dark.webp" alt="Captura del informe de jornada en BxClick"
+           width="780" height="1688" loading="lazy" decoding="async">
+      <figcaption class="device__label">Informe de jornada</figcaption>
+    </figure></div>
+  </div><div class="product product--comparison" data-motion="hero">
+    <div class="product__grid" aria-hidden="true"></div>
+    <div class="product__ring" aria-hidden="true"></div>
+    <div class="product__devices"><table class="sample-sheet">
+      <caption><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4m-9 4h6m-6 4h6"/></svg></span>Hoja de ejemplo</caption>
+      <thead><tr><th scope="col">Día</th><th scope="col">Entrada</th><th scope="col">Salida</th></tr></thead>
+      <tbody><tr><th scope="row">Lun.</th><td>09:00</td><td>17:00</td></tr><tr><th scope="row">Mar.</th><td>09:00</td><td>17:00</td></tr><tr><th scope="row">Mié.</th><td>09:00</td><td>17:00</td></tr><tr><th scope="row">Jue.</th><td>09:00</td><td>17:00</td></tr><tr><th scope="row">Vie.</th><td>09:00</td><td>17:00</td></tr></tbody>
+    </table><figure class="device">
+      <img class="device__image" src="../assets/shots/fichar-dark.webp" alt="Pantalla Fichar de BxClick con reloj, modalidad de trabajo y botón de salida"
+           width="780" height="1860" loading="lazy" decoding="async">
+      <figcaption class="device__label">Fichaje digital</figcaption>
+    </figure></div>
+  </div></div></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Un grupo de figure, img y figcaption opcional, sobre fondo oscuro.</dd><dt>Configuración</dt><dd>Una o dos imágenes con src, alt, width y height. label opcional. spreadsheet agrega una tabla de ejemplo junto a una captura.</dd><dt>Responsive</dt><dd>Anchuras porcentuales y dimensiones intrínsecas. La segunda captura se desplaza verticalmente.</dd><dt>Estados</dt><dd>Imágenes informativas con texto alternativo. El pie añade contexto visible.</dd><dt>Movimiento y JavaScript</dt><dd>Comparte la entrada del hero. La primera captura prioriza la carga en la landing.</dd></dl><pre><code>&lt;div class=&quot;product&quot; data-motion=&quot;hero&quot;&gt;&lt;div class=&quot;product__devices&quot;&gt;
+  &lt;figure class=&quot;device&quot;&gt;&lt;img class=&quot;device__image&quot; src=&quot;…&quot; alt=&quot;…&quot; width=&quot;780&quot; height=&quot;1688&quot;&gt;&lt;figcaption class=&quot;device__label&quot;&gt;…&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+        </article><article class="docs-component" id="funciones">
+          <h3>Cuadrícula de funcionalidades</h3><p>Enumera capacidades con título y descripción breves.</p>
+          <div class="docs-sample" data-motion-group><div class="container" id="demo-funcionalidades"><div class="section-heading" data-motion="reveal"><p class="eyebrow">Funcionalidades</p><h4 id="demo-funcionalidades-title">Todo lo que necesitas para gestionar la jornada</h4></div><div class="features__grid"><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h5>Fichaje digital</h5><p>Registra entradas, pausas y salidas desde el móvil o el ordenador.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12 13h5m-5 3h3"/></svg></span><h5>Panel de administración</h5><p>Consulta fichajes, jornadas incompletas y solicitudes pendientes.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4m-9 4h6m-6 4h6"/></svg></span><h5>Informes</h5><p>Descarga los registros de jornada en PDF y Excel.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/></svg></span><h5>Turnos, ausencias y correcciones</h5><p>Organiza horarios, gestiona solicitudes y revisa cambios conservando el registro original.</p>
+    </article></div></div><section class="section features" id="demo-normativa" aria-labelledby="demo-normativa-title" data-motion-group>
+  <div class="container ">
+    <div class="section-heading" data-motion="reveal"><p class="eyebrow">Normativa</p><h4 id="demo-normativa-title">Qué exige la normativa española</h4></div>
+    <div><div class="features__grid features__grid--three"><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h5>Registro diario</h5><p>Anota la hora de inicio y fin de la jornada de cada persona.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/></svg></span><h5>Conservación</h5><p>Guarda los registros durante cuatro años.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4m-9 4h6m-6 4h6"/></svg></span><h5>Acceso</h5><p>Ponlos a disposición de los trabajadores, sus representantes legales y la Inspección de Trabajo.</p>
+    </article></div><p class="features__source" data-motion="reveal"><a class="text-link" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34">Artículo 34.9 del Estatuto de los Trabajadores.</a></p></div>
+  </div>
+</section><section class="section features" id="demo-registros" aria-labelledby="demo-registros-title" data-motion-group>
+  <div class="container features__split">
+    <div class="section-heading" data-motion="reveal"><p class="eyebrow">Cómo ayuda BxClick</p><h4 id="demo-registros-title">Ten los registros a mano</h4></div>
+    <div><div class="features__grid features__grid--three"><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4m-9 4h6m-6 4h6"/></svg></span><h5>Informes</h5><p>Exporta los registros en PDF y Excel.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><h5>Correcciones</h5><p>Conserva la marca original y consulta quién aprobó el cambio.</p>
+    </article><article class="feature" data-motion="reveal">
+      <span class="icon feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h5>Historial</h5><p>Con Pro puedes consultar cuatro años de registros en línea.</p>
+    </article></div></div>
+  </div>
+</section></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>section-heading, cuadrícula de article y losetas de iconos lineales.</dd><dt>Configuración</dt><dd>Título y al menos un item con title y text. icon, source y layout: split son opcionales. source contiene label y href.</dd><dt>Responsive</dt><dd>Una columna, dos desde 34rem y hasta cuatro desde 64rem. La variante split separa el título desde 48rem.</dd><dt>Estados</dt><dd>Lectura lineal de títulos y descripciones.</dd><dt>Movimiento y JavaScript</dt><dd>Usa data-motion-group en el ancestro y data-motion=reveal en cada artículo.</dd></dl><pre><code>&lt;div class=&quot;features__grid&quot;&gt;&lt;article class=&quot;feature&quot; data-motion=&quot;reveal&quot;&gt;
+  &lt;h3&gt;Fichaje digital&lt;/h3&gt;&lt;p&gt;…&lt;/p&gt;
+&lt;/article&gt;&lt;/div&gt;</code></pre></details>
+        </article><article class="docs-component" id="pasos">
+          <h3>Proceso por pasos</h3><p>Guía al visitante con una secuencia en orden.</p>
+          <div class="docs-sample" data-motion-group><div class="container steps__layout" id="demo-como-funciona"><div class="section-heading" data-motion="reveal"><p class="eyebrow">Cómo funciona</p><h4 id="demo-como-funciona-title">Empieza a fichar en tres pasos</h4></div><div class="steps__body"><ol class="steps__grid" role="list"><li class="step" data-motion="reveal"><h5>Crea tu empresa</h5><p>Regístrate con los datos de tu negocio.</p></li><li class="step" data-motion="reveal"><h5>Invita a tu equipo</h5><p>Envía un enlace de acceso a cada persona.</p></li><li class="step" data-motion="reveal"><h5>Empieza a fichar</h5><p>Tu equipo registra su jornada y tú la consultas desde el panel.</p></li></ol><div class="section-action" data-motion="reveal"><a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a></div></div></div></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Cabecera, lista ordenada con contador CSS y CTA.</dd><dt>Configuración</dt><dd>Título e items con title y text requeridos. cta opcional.</dd><dt>Responsive</dt><dd>Apilado en móvil. Cabecera y lista de tres columnas desde 48rem.</dd><dt>Estados</dt><dd>La numeración sigue el orden del contenido. El botón es un enlace real.</dd><dt>Movimiento y JavaScript</dt><dd>Revelado escalonado por paso y CTA con ScrollTrigger.</dd></dl><pre><code>&lt;ol class=&quot;steps__grid&quot; role=&quot;list&quot;&gt;
+  &lt;li class=&quot;step&quot; data-motion=&quot;reveal&quot;&gt;&lt;h3&gt;Crea tu empresa&lt;/h3&gt;&lt;p&gt;…&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+        </article><article class="docs-component" id="bloque-cta">
+          <h3>Llamada a la acción intermedia</h3><p>Presenta una alternativa o resume los pasos antes de los precios.</p>
+          <div class="docs-sample" data-motion-group><section class="section callout" id="demo-papel-excel" aria-labelledby="demo-papel-excel-title" data-motion-group>
+  <div class="container">
+    <div class="callout__panel" data-motion="reveal">
+      <div><h4 id="demo-papel-excel-title">¿Sigues usando papel o Excel?</h4>
+        <p class="callout__text">Con BxClick puedes fichar desde el móvil, revisar correcciones y descargar informes desde un solo lugar.</p></div>
+      <a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Prueba Pro gratis durante 14 días</a>
+    </div>
+  </div>
+</section></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Panel destacado, título, texto de apoyo y CTA.</dd><dt>Configuración</dt><dd>id, title, text y cta requeridos. label opcional.</dd><dt>Responsive</dt><dd>Apilado en móvil. El botón pasa a la derecha a partir de 48rem.</dd><dt>Estados</dt><dd>Enlace real con estados de hover, foco y pulsación.</dd><dt>Movimiento y JavaScript</dt><dd>Revela el panel como una unidad mediante ScrollTrigger.</dd></dl><pre><code>&lt;section class=&quot;section callout&quot; data-motion-group&gt;
+  &lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;callout__panel&quot; data-motion=&quot;reveal&quot;&gt;…&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre></details>
+        </article><article class="docs-component" id="planes">
+          <h3>Planes y precios</h3><p>Presenta los precios y las llamadas a la acción de uno o varios planes.</p>
+          <div class="docs-sample" data-motion-group><div class="container docs-plan-demos" id="demo-precios"><div class="section-heading section-heading--center" data-motion="reveal"><p class="eyebrow">Precios</p><h4 id="demo-precios-title">Un precio que se adapta a tu empresa</h4></div><div class="pricing__grid"><article class="plan" data-motion="reveal">
+      <h5>Starter</h5>
+      <p class="plan__price"><strong>0 €</strong></p>
+      <p class="plan__description">Gratis hasta 2 usuarios.</p>
+      <a class="btn btn--outline" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a>
+    </article><article class="plan plan--featured" data-motion="reveal">
+      <h5>Pro</h5>
+      <p class="plan__price"><strong>1,50 €</strong><span class="plan__period">por usuario al mes + IVA</span></p>
+      <p class="plan__description">Usuarios ilimitados y cuatro años de historial en línea.</p>
+      <a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Prueba Pro gratis durante 14 días</a>
+    </article></div><div class="pricing__grid pricing__grid--single"><article class="plan plan--featured" data-motion="reveal">
+      <p class="plan__price"><strong>1,50 €</strong><span class="plan__period">por usuario al mes + IVA</span></p>
+      <p class="plan__description">Usuarios ilimitados, informes en PDF y Excel y cuatro años de historial en línea.</p>
+      <p class="plan__note">Sin tarjeta.</p>
+      <a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Prueba Pro gratis durante 14 días</a>
+    </article></div><div class="pricing__grid"><article class="plan" data-motion="reveal">
+      <h5>Starter</h5>
+      <p class="plan__description">Gratis hasta 2 usuarios</p>
+    </article><article class="plan plan--featured" data-motion="reveal">
+      <h5>Pro</h5>
+      <p class="plan__price"><strong>1,50 €</strong><span class="plan__period">por usuario al mes + IVA</span></p>
+      <dl class="plan__examples"><div><dt>5 usuarios</dt><dd>7,50 €/mes</dd></div><div><dt>10 usuarios</dt><dd>15 €/mes</dd></div></dl>
+    </article></div><div class="pricing__shared" data-motion="reveal"><p>Prueba Pro durante 14 días sin tarjeta.</p><a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a></div></div></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Cabecera centrada y tarjetas con nombre, precio, detalle y enlace.</dd><dt>Configuración</dt><dd>items obligatorio. Cada plan puede incluir title, price, period, text, note, examples, cta, featured y variant. También se admite una nota y un CTA para toda la sección.</dd><dt>Responsive</dt><dd>Una columna en móvil o con un único plan. Con dos planes, dos columnas desde 40rem. El precio puede ocupar varias líneas.</dd><dt>Estados</dt><dd>Plan estándar con borde neutro y destacado con fondo verde oscuro. CTA primary u outline.</dd><dt>Movimiento y JavaScript</dt><dd>Revelado por tarjeta al entrar en pantalla.</dd></dl><pre><code>&lt;div class=&quot;pricing__grid&quot;&gt;&lt;article class=&quot;plan plan--featured&quot; data-motion=&quot;reveal&quot;&gt;
+  &lt;h3&gt;Pro&lt;/h3&gt;&lt;p class=&quot;plan__price&quot;&gt;&lt;strong&gt;1,50 €&lt;/strong&gt;&lt;span class=&quot;plan__period&quot;&gt;…&lt;/span&gt;&lt;/p&gt;
+&lt;/article&gt;&lt;/div&gt;</code></pre></details>
+        </article><article class="docs-component" id="acordeon">
+          <h3>Preguntas frecuentes</h3><p>Permite abrir las respuestas de forma independiente.</p>
+          <div class="docs-sample" data-motion-group><div class="container faq__layout" id="demo-preguntas-frecuentes"><div class="section-heading" data-motion="reveal"><h4 id="demo-preguntas-frecuentes-title">Preguntas frecuentes</h4></div><div class="faq__list"><details class="faq" data-motion="reveal">
+      <summary>¿Tengo que instalar algo?<span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Puedes fichar desde el móvil o el navegador.</p>
+    </details><details class="faq" data-motion="reveal">
+      <summary>¿Qué pasa cuando acaba la prueba?<span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Con hasta 2 usuarios puedes seguir con Starter. Con más, puedes contratar Pro o reducir el equipo.</p>
+    </details><details class="faq" data-motion="reveal">
+      <summary>¿Puedo descargar los registros?<span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sí, en PDF y Excel.</p>
+    </details></div></div></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Cabecera, lista de details y summary con un icono decorativo.</dd><dt>Configuración</dt><dd>Título de sección y al menos un item con title y text.</dd><dt>Responsive</dt><dd>Una columna en móvil. Cabecera y preguntas en dos columnas desde 48rem.</dd><dt>Estados</dt><dd>Cerrado, abierto, hover y foco. Activación con Espacio o Intro.</dd><dt>Movimiento y JavaScript</dt><dd>El símbolo gira mediante CSS. La apertura es nativa y no requiere JavaScript.</dd></dl><pre><code>&lt;details class=&quot;faq&quot;&gt;&lt;summary&gt;¿Tengo que instalar algo? …&lt;/summary&gt;
+  &lt;p&gt;Puedes fichar desde el móvil o el navegador.&lt;/p&gt;
+&lt;/details&gt;</code></pre></details>
+        </article><article class="docs-component" id="cierre">
+          <h3>Llamada final</h3><p>Repite el acceso al alta al concluir la lectura.</p>
+          <div class="docs-sample" data-motion-group><section class="conversion" id="demo-empieza" aria-labelledby="demo-empieza-title" data-motion-group>
+  <div class="container conversion__row">
+    <div data-motion="reveal"><h4 id="demo-empieza-title">Empieza a controlar la jornada de tu equipo</h4><p>Crea tu cuenta e invita a tus empleados.</p></div>
+    <div data-motion="reveal"><a class="btn btn--primary" href="https://app.bxclick.com/register" data-registration>Empieza gratis</a></div>
+  </div>
+</section></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Banda oscura con título, texto de apoyo y CTA.</dd><dt>Configuración</dt><dd>id, title y cta requeridos. text opcional.</dd><dt>Responsive</dt><dd>Apilado en móvil y alineado horizontalmente desde 48rem.</dd><dt>Estados</dt><dd>Foco cian sobre el fondo oscuro. Destino y atribución como el resto de altas.</dd><dt>Movimiento y JavaScript</dt><dd>Revelado en dos grupos de contenido con ScrollTrigger.</dd></dl><pre><code>&lt;section class=&quot;conversion&quot; data-motion-group&gt;
+  &lt;div class=&quot;container conversion__row&quot;&gt;&lt;div data-motion=&quot;reveal&quot;&gt;&lt;h2&gt;…&lt;/h2&gt;&lt;/div&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre></details>
+        </article><article class="docs-component" id="pie">
+          <h3>Pie legal</h3><p>Ofrece los destinos legales verificados y un enlace de marca.</p>
+          <div class="docs-sample" data-motion-group><footer class="footer">
+  <div class="container footer__row">
+    <a class="logo" href="#hero"><img src="../assets/brand/bxclick-logo-full-dark.svg" alt="BxClick" width="1044" height="250"></a>
+    <nav aria-label="Información legal"><a class="text-link" href="https://www.bxclick.com/privacidad/">Política de privacidad</a><a class="text-link" href="https://www.bxclick.com/aviso-legal/">Aviso legal</a></nav>
+  </div>
+</footer></div>
+          <details class="docs-api"><summary>Configuración y HTML</summary><dl><dt>Anatomía</dt><dd>Logotipo para fondo oscuro y navegación legal.</dd><dt>Configuración</dt><dd>brand y footer.links. Añadir control de consentimiento si la integración de producción lo requiere.</dd><dt>Responsive</dt><dd>Enlaces se ajustan en varias líneas cuando es necesario.</dd><dt>Estados</dt><dd>Enlaces subrayados, foco visible y áreas táctiles de 44 px.</dd><dt>Movimiento y JavaScript</dt><dd>Sin animación y sin dependencia de JavaScript en la maqueta.</dd></dl><pre><code>&lt;footer class=&quot;footer&quot;&gt;&lt;div class=&quot;container footer__row&quot;&gt;
+  &lt;a class=&quot;logo&quot; href=&quot;#inicio&quot;&gt;…&lt;/a&gt;&lt;nav aria-label=&quot;Información legal&quot;&gt;…&lt;/nav&gt;
+&lt;/div&gt;&lt;/footer&gt;</code></pre></details>
+        </article>
+        </section>
+        <section id="composicion"><h2>Composición de las landings</h2>
+          <p>Cabecera, bloques de contenido en el siguiente orden y pie legal.</p>
+          <h3>Software de control horario</h3><p><code>/control-horario-empresas/</code></p><ol class="docs-list"><li>Software de control horario para empresas</li><li>Todo lo que necesitas para gestionar la jornada</li><li>Empieza a fichar en tres pasos</li><li>Un precio que se adapta a tu empresa</li><li>Preguntas frecuentes</li><li>Empieza a controlar la jornada de tu equipo</li></ol><h3>Fichaje digital para pymes</h3><p><code>/fichaje-digital-pymes/</code></p><ol class="docs-list"><li>Deja atrás el papel y Excel para controlar la jornada</li><li>¿Te resulta familiar?</li><li>Tu equipo ficha y tú ves la jornada</li><li>Empieza en tres pasos</li><li>Paga según el tamaño de tu equipo</li><li>Preguntas frecuentes</li><li>Menos hojas de cálculo</li></ol><h3>Registro de jornada laboral</h3><p><code>/registro-jornada-laboral/</code></p><ol class="docs-list"><li>¿Está tu empresa preparada para una inspección de trabajo?</li><li>Qué exige la normativa española</li><li>Ten los registros a mano</li><li>¿Sigues usando papel o Excel?</li><li>BxClick Pro para tu empresa</li><li>Preguntas frecuentes</li><li>Ten los registros preparados</li></ol>
+          <p>Edita el JSON de la landing en <code>content/</code>. Cambia el orden de <code>sections</code>, edita <code>title</code>, <code>text</code>, <code>images</code> y <code>cta</code> o usa <code>enabled: false</code>. Mantén los ID únicos por página y referencia los activos locales. Regenera con <code>python3 render.py</code>.</p>
+          <pre><code>{&quot;type&quot;: &quot;features&quot;, &quot;id&quot;: &quot;funcionalidades&quot;, &quot;enabled&quot;: false}</code></pre>
+        </section>
+        <section id="bxs"><h2>Integración con bxSites</h2>
+          <h3>Estructura del tema</h3><p>Instala un tema dedicado en .theme/ dentro de la raíz de contenido configurada, por ejemplo docs/.theme/. Para un tema existente, agrega el layout a .overrides/&lt;tema&gt;/ dentro de esa raíz si tu configuración admite overrides. Configura baseURL como https://www.bxclick.com y valida la política de barras finales de tu despliegue. Incluye layout.bxm y page.bxm para contenido general. Usa landing.bxm como documento completo y delega el cuerpo a includes/sections/*.bxm. En una página Markdown, layout: landing selecciona el mismo archivo en ambos slots. Evita incluir variables.bodyFile desde landing.bxm, ya que apuntaría al propio archivo.</p><h3>Variables, datos y frontmatter</h3><p>Copia los tres JSON de content/ a docs/data/. bxSites carga JSON por nombre de archivo en variables.data. Crea un docs/&lt;slug&gt;/index.md para cada landing. Relaciona variables.page.urlPath con el nombre de datos y usa variables.page.title, description, ogImage y canonicalUrl para la cabecera. Verifica la forma de urlPath en el build instalado y fija baseURL para que se calcule canonicalUrl.</p><h3>Renderizado de secciones</h3><p>Recorre la lista sections en el orden del archivo. Omite enabled: false. Traduce el registro SECTIONS a un mapa de includes explícitamente permitidos. Escapa texto y atributos en BXM. Mantén una sección hero activa para el único H1. Actualiza header.links al editar identificadores. Para encabezados con fragmento de color, conserva el texto completo como una sola frase y envuelve el fragmento indicado por accent.</p><h3>CSS, recursos y GSAP</h3><p>Traslada dist/assets a .theme/assets. Usa themeAssetUrl(&#x27;theme.css&#x27;) y themeAssetUrl(&#x27;theme.js&#x27;) en el shell. Los archivos copiados bajo assets/theme/ preservan sus rutas relativas, incluidas las de fuentes. En las etiquetas directas de imagen y scripts, usa themeAssetUrl con la ruta pertinente y verifica basePath y los archivos copiados. Carga con defer, en este orden, GSAP, ScrollTrigger y theme.js. Conserva data-motion, data-motion-group y data-registration. El HTML inicial mantiene el contenido visible y respeta el ajuste de movimiento reducido.</p><h3>Contenido editorial y documentación</h3><p>page.bxm puede renderizar variables.page.contentHtml para páginas Markdown, con un layout contextual para la guía interna. Los bloques ::: include y ::: card-grid de bxSites son opciones editoriales para Markdown. Las secciones de marketing se trasladan con sus includes BXM para conservar las clases, semántica y animaciones. Excluye la guía de la navegación pública y aplica el control de acceso del entorno interno de producción.</p><h3>Validación e integraciones pendientes</h3><p>La maqueta se ejecuta como HTML estático. No se ejecutó un build nativo de bxSites. Verifica el resultado de bxSites build, las rutas, el prefijo basePath, los metadatos y los recursos copiados. Los CTA enlazan al registro real y conservan utm_* y los identificadores de clic habituales sin almacenamiento. La captura de atribución en la app, el consentimiento reutilizado, la confirmación de GTM-MZX8FWQN y GA4 G-3LXRD4ZYTJ y el evento sign_up único al completar un alta quedan pendientes de integración y verificación de extremo a extremo. El tema de referencia no instala etiquetas de medición ni realiza altas de prueba.</p><pre><code>bxsites.yaml             # source: docs
+docs/
+  .theme/
+    layout.bxm
+    page.bxm
+    landing.bxm
+    includes/
+      header.bxm
+      footer.bxm
+      sections/           # hero, features, callout, steps, pricing, faq, conversion
+    assets/               # copia de dist/assets
+  control-horario-empresas/index.md
+  registro-jornada-laboral/index.md
+  fichaje-digital-pymes/index.md
+  data/
+    control-horario.json
+    registro-jornada-laboral.json
+    fichaje-digital-pymes.json</code></pre>
+          <h3>Frontmatter de ejemplo</h3><pre><code>---
+title: Software de control horario para empresas | BxClick
+description: Gestiona los fichajes, las horas trabajadas y las incidencias de tu equipo desde un único lugar.
+layout: landing
+ogImage: https://www.bxclick.com/shots/panel-dark.webp
+---</code></pre>
+          <h3>Datos de ejemplo</h3><pre><code>{&quot;sections&quot;: [{&quot;type&quot;: &quot;conversion&quot;, &quot;id&quot;: &quot;empieza&quot;, &quot;title&quot;: &quot;Empieza a controlar la jornada de tu equipo&quot;, &quot;cta&quot;: {&quot;label&quot;: &quot;Empieza gratis&quot;, &quot;href&quot;: &quot;https://app.bxclick.com/register&quot;, &quot;registration&quot;: true}}]}</code></pre>
+          <h3>Fragmento BXM de referencia</h3><pre><code>&lt;!--- Fragmento de landing.bxm. El archivo completo incluye head y landmarks. ---&gt;
+&lt;bx:script&gt;
+  variables.marketing = variables.data[&quot;control-horario&quot;];
+  variables.sectionTemplates = {
+    hero: &quot;hero&quot;, features: &quot;features&quot;, callout: &quot;callout&quot;, steps: &quot;steps&quot;,
+    pricing: &quot;pricing&quot;, faq: &quot;faq&quot;, conversion: &quot;conversion&quot;
+  };
+&lt;/bx:script&gt;
+&lt;bx:loop array=&quot;#variables.marketing.sections#&quot; index=&quot;variables.section&quot;&gt;
+  &lt;bx:if (variables.section.enabled ?: true) &amp;&amp; variables.sectionTemplates.keyExists(variables.section.type)&gt;
+    &lt;bx:include template=&quot;#variables.themeDir#/includes/sections/#variables.sectionTemplates[variables.section.type]#.bxm&quot;&gt;
+  &lt;/bx:if&gt;
+&lt;/bx:loop&gt;</code></pre>
+        </section>
+        <section id="recursos"><h2>Inventario y fuentes</h2>
+          <ul class="docs-list"><li><strong>Marca BxClick</strong><p>full-dark en la cabecera, el pie y la guía. icon-full como favicon. El ZIP incluye full-light para fondos claros y cuatro variantes monocromas: icon-mono-dark, icon-mono-light, logo-mono-dark y logo-mono-light. <a class="text-link" href="https://github.com/Ortus-Solutions/ortus-artwork/tree/main/bxclick/SVG">Ver fuente</a></p></li><li><strong>Capturas oficiales</strong><p>panel-dark.webp y fichar-dark.webp se usan en los heroes de control horario y pymes. informe-dark.webp se usa en el hero de normativa. correcciones-dark.webp aparece en la guía. El ZIP también conserva las cuatro capturas claras. <a class="text-link" href="https://www.bxclick.com/">Ver fuente</a></p></li><li><strong>Hoja de ejemplo</strong><p>Tabla HTML ilustrativa con horarios ficticios, configurada en el JSON de pymes. Se presenta junto a la captura oficial de fichaje.</p></li><li><strong>Poppins</strong><p>Latin, pesos 400, 500, 600 y 700. WOFF2 alojado con el tema y licencia SIL OFL incluida. <a class="text-link" href="https://fonts.google.com/specimen/Poppins">Ver fuente</a></p></li><li><strong>GSAP y ScrollTrigger</strong><p>Versión 3.13.0 alojada con el tema. Consulte los términos de GSAP antes de redistribuirlo como biblioteca. <a class="text-link" href="https://gsap.com/community/standard-license/">Ver fuente</a></p></li><li><strong>Iconos de interfaz</strong><p>Trazos SVG del tema para fichaje, panel, informes, turnos, verificación, menú, cierre y FAQ. Se generan desde ICONS en render.py.</p></li></ul>
+          <p>Fuentes de contenido. <cite>BxClick - Instrucciones para las landings.docx</cite> y <cite>BxClick · Las tres landings.pptx</cite>.</p>
+          <ul class="docs-list"><li><a class="text-link" href="https://www.bxclick.com/">Sitio oficial de BxClick</a></li><li><a class="text-link" href="https://github.com/ortus-boxlang/bx-sites">Repositorio bxSites</a></li><li><a class="text-link" href="https://bxsites.io/">Sitio de bxSites</a></li><li><a class="text-link" href="https://skills.boxlang.io/skills/raw/ortus-boxlang/bx-sites-skills/skills~bx-sites-themes">Guía oficial de temas</a></li><li><a class="text-link" href="https://github.com/ortus-boxlang/bx-sites/blob/development/docs/.overrides/bootstrap/home.bxm">Ejemplo oficial home.bxm</a></li><li><a class="text-link" href="https://skills.boxlang.io/skills/raw/ortus-boxlang/bx-sites-skills/skills~bx-sites-content-blocks">Guía de bloques de contenido</a></li><li><a class="text-link" href="https://github.com/jlainezsv/bxclick-landing-theme">Repositorio de proyecto BxClick</a></li></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
